@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aqlli Havo</title>
+    <title>Aqlli Havo Pro</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -19,24 +19,7 @@
             align-items: center;
             overflow-x: hidden;
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            padding: 15px;
-        }
-
-        .circle {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            filter: blur(80px);
-            z-index: -1;
-            border-radius: 50%;
-            opacity: 0.5;
-        }
-        .circle-1 { background: #38bdf8; top: 5%; left: 5%; animation: move 12s infinite alternate; }
-        .circle-2 { background: #818cf8; bottom: 5%; right: 5%; animation: move 10s infinite alternate-reverse; }
-
-        @keyframes move {
-            from { transform: translate(0, 0); }
-            to { transform: translate(30px, 60px); }
+            padding: 20px;
         }
 
         .card {
@@ -47,113 +30,93 @@
             padding: 25px;
             border-radius: 30px;
             width: 100%;
-            max-width: 400px;
+            max-width: 450px;
             box-shadow: 0 25px 50px rgba(0,0,0,0.5);
             color: white;
             text-align: center;
         }
 
-        .search-container {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
+        .greeting { font-size: 14px; opacity: 0.8; margin-bottom: 15px; color: #38bdf8; }
+
+        .search-container { display: flex; gap: 8px; margin-bottom: 20px; }
 
         input {
             flex: 1;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 15px;
+            padding: 12px;
             border-radius: 15px;
             color: white;
             outline: none;
-            font-size: 15px;
-            width: 100%;
+            font-size: 14px;
         }
 
-        button {
+        .btn {
             background: #38bdf8;
             border: none;
-            width: 50px;
+            width: 45px;
+            height: 45px;
             border-radius: 15px;
             cursor: pointer;
             color: #0f172a;
-            font-size: 16px;
-            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .weather-info {
-            display: none;
-            animation: slideUp 0.6s ease-out;
-        }
+        .weather-info { display: none; animation: slideUp 0.6s ease; }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .weather-icon {
-            font-size: 70px;
-            margin-bottom: 5px;
-            transition: color 0.5s ease;
-        }
-
-        .temp { font-size: 65px; font-weight: 600; margin: 0; }
-        .city-name { font-size: 22px; opacity: 0.9; margin-bottom: 15px; }
+        .weather-icon { font-size: 60px; margin-bottom: 5px; }
+        .temp { font-size: 55px; font-weight: 600; }
+        .city-name { font-size: 20px; opacity: 0.9; margin-bottom: 15px; }
 
         .advice-box {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px;
-            border-radius: 18px;
-            font-size: 13px;
-            line-height: 1.4;
-            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 15px;
+            font-size: 12px;
             border-left: 4px solid #38bdf8;
             text-align: left;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
-        .advice-icon { font-size: 24px; transition: color 0.5s ease; }
-
-        .stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .stat-card {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 12px;
-            border-radius: 18px;
-        }
-
-        .stat-card i { color: #38bdf8; font-size: 18px; margin-bottom: 5px; }
-        .stat-card span { font-size: 15px; font-weight: 600; display: block; }
+        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+        .stat-card { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 15px; }
+        .stat-card i { color: #38bdf8; font-size: 16px; margin-bottom: 5px; }
+        .stat-card span { display: block; font-size: 14px; font-weight: 600; }
         .stat-card p { font-size: 10px; opacity: 0.5; }
 
-        #loader { display: none; margin: 15px 0; font-size: 16px; color: #38bdf8; }
-
-        @media (max-width: 480px) {
-            .temp { font-size: 55px; }
-            .weather-icon { font-size: 60px; }
-            .city-name { font-size: 20px; }
+        .forecast-title { font-size: 14px; text-align: left; margin-bottom: 10px; opacity: 0.7; }
+        .forecast-container { display: flex; justify-content: space-between; gap: 5px; overflow-x: auto; padding-bottom: 5px; }
+        .forecast-day {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 5px;
+            border-radius: 12px;
+            min-width: 65px;
+            font-size: 11px;
         }
+        .forecast-day i { font-size: 18px; margin: 5px 0; color: #fcd34d; }
+
+        #loader { display: none; margin: 20px 0; color: #38bdf8; }
     </style>
 </head>
 <body>
 
-    <div class="circle circle-1"></div>
-    <div class="circle circle-2"></div>
-
     <div class="card">
+        <div id="greetingTxt" class="greeting">Xush kelibsiz!</div>
+        
         <div class="search-container">
-            <input type="text" id="cityInp" placeholder="Shahar nomi..." autocomplete="off">
-            <button onclick="fetchWeather()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <input type="text" id="cityInp" placeholder="Shahar..." autocomplete="off">
+            <button class="btn" onclick="fetchWeather()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="btn" style="background: #818cf8;" onclick="getLocation()"><i class="fa-solid fa-location-crosshairs"></i></button>
         </div>
 
-        <div id="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Qidirilmoqda...</div>
+        <div id="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Yuklanmoqda...</div>
 
         <div class="weather-info" id="weatherBox">
             <div id="iconImg" class="weather-icon"></div>
@@ -161,122 +124,112 @@
             <div class="city-name" id="mainCity">Shahar</div>
 
             <div class="advice-box" id="adviceBorder">
-                <span id="adviceMainIcon" class="advice-icon"></span> 
-                <div>
-                    <b>Atmosfera pichirlaydi…</b> <br>
-                    <span id="adviceTxt">Kuting...</span>
-                </div>
+                <span id="adviceMainIcon" style="font-size: 20px;"></span>
+                <div><span id="adviceTxt">...</span></div>
             </div>
 
             <div class="stats">
-                <div class="stat-card">
-                    <i class="fa-solid fa-wind"></i>
-                    <span id="windSpd">-- km/h</span>
-                    <p>Shamol</p>
-                </div>
-                <div class="stat-card">
-                    <i class="fa-solid fa-compass"></i>
-                    <span id="direction">--</span>
-                    <p>Yo'nalish</p>
-                </div>
+                <div class="stat-card"><i class="fa-solid fa-droplet"></i> <span id="humidity">--%</span> <p>Namlik</p></div>
+                <div class="stat-card"><i class="fa-solid fa-sun"></i> <span id="uvIndex">--</span> <p>UV indeks</p></div>
+                <div class="stat-card"><i class="fa-solid fa-wind"></i> <span id="windSpd">-- km/h</span> <p>Shamol</p></div>
+                <div class="stat-card"><i class="fa-solid fa-compass"></i> <span id="direction">--°</span> <p>Yo'nalish</p></div>
             </div>
-        </div>
 
-        <p style="margin-top: 25px; font-size: 9px; opacity: 0.4; letter-spacing: 1px;">
-            &copy; 2026 | AQL VA KAYFIYAT BILAN YARATILGAN
-        </p>
+            <div class="forecast-title">Kelgusi 5 kun</div>
+            <div class="forecast-container" id="forecastList"></div>
+        </div>
     </div>
 
     <script>
-        const weatherIcons = {
-            0: "fa-sun", 1: "fa-cloud-sun", 2: "fa-cloud-sun", 3: "fa-cloud",
-            45: "fa-smog", 48: "fa-smog", 51: "fa-cloud-rain", 61: "fa-cloud-showers-heavy",
-            71: "fa-snowflake", 95: "fa-cloud-bolt"
-        };
+        const weatherIcons = { 0:"fa-sun", 1:"fa-cloud-sun", 2:"fa-cloud-sun", 3:"fa-cloud", 45:"fa-smog", 51:"fa-cloud-rain", 61:"fa-cloud-showers-heavy", 71:"fa-snowflake", 95:"fa-cloud-bolt" };
 
-        const adviceIcons = {
-            "hot": "fa-temperature-high",
-            "nice": "fa-cloud-sun",
-            "cool": "fa-wind",
-            "cold": "fa-snowflake"
-        };
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greet = "Xayrli tun!";
+            if(hour >= 5 && hour < 12) greet = "Xayrli tong!";
+            else if(hour >= 12 && hour < 18) greet = "Xayrli kun!";
+            else if(hour >= 18 && hour < 23) greet = "Xayrli kech!";
+            document.getElementById('greetingTxt').innerText = greet;
+        }
+        updateGreeting();
 
-        async function fetchWeather() {
+        async function fetchWeather(lat, lon, cityName) {
             const cityInput = document.getElementById('cityInp').value.trim();
-            const box = document.getElementById('weatherBox');
             const loader = document.getElementById('loader');
+            const box = document.getElementById('weatherBox');
 
-            if(!cityInput) return;
-            loader.style.display = 'block';
-            box.style.display = 'none';
+            if(!lat && !cityInput) return;
+            loader.style.display = 'block'; box.style.display = 'none';
 
             try {
-                const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityInput)}&count=1&language=uz&format=json`;
-                const geoRes = await fetch(geoUrl);
-                const geoData = await geoRes.json();
+                let latitude = lat, longitude = lon, name = cityName, country = "";
 
-                if (!geoData.results || geoData.results.length === 0) throw new Error("Topilmadi");
+                if(!lat) {
+                    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityInput)}&count=1&language=uz&format=json`);
+                    const geoData = await geoRes.json();
+                    if(!geoData.results) throw new Error();
+                    ({ latitude, longitude, name, country } = geoData.results[0]);
+                }
 
-                const { latitude, longitude, name, country } = geoData.results[0];
-                const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+                const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min,uv_index_max&relative_humidity_2m=true&hourly=relative_humidity_2m`;
                 const wRes = await fetch(wUrl);
                 const wData = await wRes.json();
 
+                // Hozirgi ma'lumotlar
                 const current = wData.current_weather;
                 const temp = Math.round(current.temperature);
-                const code = current.weathercode;
-
-                // 1. Asosiy ma'lumotlar
-                document.getElementById('mainCity').innerText = `${name}, ${country}`;
+                document.getElementById('mainCity').innerText = name + (country ? `, ${country}` : "");
                 document.getElementById('mainTemp').innerText = temp + "°C";
                 document.getElementById('windSpd').innerText = current.windspeed + " km/h";
                 document.getElementById('direction').innerText = current.winddirection + "°";
+                document.getElementById('humidity').innerText = (wData.hourly.relative_humidity_2m[0]) + "%";
+                document.getElementById('uvIndex').innerText = wData.daily.uv_index_max[0];
 
-                // 2. Asosiy ikonka va uning rangi
-                let mainColor = "#fcd34d"; // Sariq
-                if ([51, 61, 95].includes(code)) mainColor = "#38bdf8"; // Ko'k (Yomg'ir)
-                else if ([71, 45, 48].includes(code)) mainColor = "#ffffff"; // Oq (Qor)
-                else if (code >= 1 && code <= 3) mainColor = "#cbd5e1"; // Kulrang (Bulut)
+                // Ikonka va Ranglar
+                let color = "#fcd34d";
+                if([51,61,95].includes(current.weathercode)) color = "#38bdf8";
+                else if([71,45].includes(current.weathercode)) color = "#fff";
+                
+                const iconImg = document.getElementById('iconImg');
+                iconImg.innerHTML = `<i class="fa-solid ${weatherIcons[current.weathercode] || "fa-cloud"}"></i>`;
+                iconImg.style.color = color;
 
-                const iconImgEl = document.getElementById('iconImg');
-                iconImgEl.innerHTML = `<i class="fa-solid ${weatherIcons[code] || "fa-cloud"}"></i>`;
-                iconImgEl.style.color = mainColor;
-
-                // 3. Maslahat, Emoji va Maslahat ikonka rangi
-                let msg = "", emoji = "", advKey = "", advColor = "";
-
-                if(temp > 32) {
-                    msg = "Bugun jazirama. Soyada bo'ling va suv iching.";
-                    emoji = " 🌡️"; advKey = "hot"; advColor = "#ff4500";
-                } else if(temp > 20) {
-                    msg = "Havo ajoyib. Sayr qilish uchun juda qulay vaqt!";
-                    emoji = " 👕"; advKey = "nice"; advColor = "#fcd34d";
-                } else if(temp > 7) {
-                    msg = "Havo biroz salqin. Yengil kurtka kiyib oling.";
-                    emoji = " 🧥"; advKey = "cool"; advColor = "#38bdf8";
-                } else {
-                    msg = "Tashqarida sovuq. Issiq kiyim va choy hamrohingiz bo'lsin.";
-                    emoji = " ☕"; advKey = "cold"; advColor = "#818cf8";
-                }
-
-                document.getElementById('adviceTxt').innerHTML = msg + `<b>${emoji}</b>`;
-                const advIconEl = document.getElementById('adviceMainIcon');
-                advIconEl.innerHTML = `<i class="fa-solid ${adviceIcons[advKey]}"></i>`;
-                advIconEl.style.color = advColor;
+                // Maslahat
+                let msg = "", emoji = "", advColor = "#38bdf8";
+                if(temp > 30) { msg = "Issiq! Suv ichishni unutmang."; emoji = "🌡️"; advColor = "#ff4500"; }
+                else if(temp > 15) { msg = "Havo zo'r, sayr qiling!"; emoji = "👕"; advColor = "#fcd34d"; }
+                else { msg = "Salqin, issiq kiyining."; emoji = "🧥"; advColor = "#818cf8"; }
+                document.getElementById('adviceTxt').innerHTML = msg + ` <b>${emoji}</b>`;
                 document.getElementById('adviceBorder').style.borderLeftColor = advColor;
 
-                loader.style.display = 'none';
-                box.style.display = 'block';
+                // 5 kunlik bashorat
+                const forecastList = document.getElementById('forecastList');
+                forecastList.innerHTML = "";
+                for(let i=1; i<=5; i++) {
+                    const dayName = new Date(wData.daily.time[i]).toLocaleDateString('uz-UZ', {weekday: 'short'});
+                    forecastList.innerHTML += `
+                        <div class="forecast-day">
+                            <div>${dayName}</div>
+                            <i class="fa-solid ${weatherIcons[wData.daily.weathercode[i]] || "fa-cloud"}"></i>
+                            <div>${Math.round(wData.daily.temperature_2m_max[i])}°</div>
+                        </div>`;
+                }
 
-            } catch (err) {
-                loader.style.display = 'none';
-                alert("Topilmadi. Shahar nomini tekshiring.");
+                loader.style.display = 'none'; box.style.display = 'block';
+                document.getElementById('cityInp').select();
+
+            } catch(e) { loader.style.display = 'none'; alert("Topilmadi!"); }
+        }
+
+        function getLocation() {
+            if(navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    fetchWeather(pos.coords.latitude, pos.coords.longitude, "Sizning joylashuvingiz");
+                }, () => alert("GPS ruxsati berilmadi."));
             }
         }
 
-        document.getElementById('cityInp').addEventListener('keypress', (e) => {
-            if(e.key === 'Enter') fetchWeather();
-        });
+        document.getElementById('cityInp').addEventListener('keypress', e => { if(e.key === 'Enter') fetchWeather(); });
     </script>
 </body>
 </html>
