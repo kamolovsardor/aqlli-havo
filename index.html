@@ -19,12 +19,12 @@
             align-items: center;
             overflow-x: hidden;
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            padding: 15px; /* Mobil uchun kichikroq chetlar */
+            padding: 15px;
         }
 
         .circle {
             position: absolute;
-            width: 200px; /* Mobilda kichikroq doiralar */
+            width: 200px;
             height: 200px;
             filter: blur(80px);
             z-index: -1;
@@ -44,7 +44,7 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 25px; /* Mobilda padding kamaytirildi */
+            padding: 25px;
             border-radius: 30px;
             width: 100%;
             max-width: 400px;
@@ -68,7 +68,7 @@
             color: white;
             outline: none;
             font-size: 15px;
-            width: 100%; /* To'liq kenglik */
+            width: 100%;
         }
 
         button {
@@ -79,7 +79,7 @@
             cursor: pointer;
             color: #0f172a;
             font-size: 16px;
-            flex-shrink: 0; /* Tugma qisilib qolmasligi uchun */
+            flex-shrink: 0;
         }
 
         .weather-info {
@@ -93,23 +93,13 @@
         }
 
         .weather-icon {
-            font-size: 70px; /* Mobilda kichikroq */
+            font-size: 70px;
             margin-bottom: 5px;
-            color: #fcd34d;
+            transition: color 0.5s ease;
         }
 
-        .temp { 
-            font-size: 65px; /* Mobilda harorat kichraytirildi */
-            font-weight: 600; 
-            margin: 0; 
-        }
-
-        .city-name { 
-            font-size: 22px; 
-            font-weight: 400; 
-            opacity: 0.9; 
-            margin-bottom: 15px; 
-        }
+        .temp { font-size: 65px; font-weight: 600; margin: 0; }
+        .city-name { font-size: 22px; opacity: 0.9; margin-bottom: 15px; }
 
         .advice-box {
             background: rgba(255, 255, 255, 0.1);
@@ -120,17 +110,12 @@
             margin-bottom: 20px;
             border-left: 4px solid #38bdf8;
             text-align: left;
-            display: flex; /* Yangi: ikonka va tekst yonma-yon bo'lishi uchun */
-            align-items: center; /* Vertikal joylashuv */
-            gap: 10px; /* Ikonka va tekst orasidagi bo'shliq */
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        /* YANGI QO'SHILGAN STYLE */
-        .advice-icon {
-            font-size: 24px; /* Ikonka o'lchami */
-            color: #fcd34d; /* Ikonka rangi */
-        }
-
+        .advice-icon { font-size: 24px; transition: color 0.5s ease; }
 
         .stats {
             display: grid;
@@ -146,21 +131,14 @@
 
         .stat-card i { color: #38bdf8; font-size: 18px; margin-bottom: 5px; }
         .stat-card span { font-size: 15px; font-weight: 600; display: block; }
-        .stat-card p { font-size: 10px; opacity: 0.5; text-transform: uppercase; }
+        .stat-card p { font-size: 10px; opacity: 0.5; }
 
         #loader { display: none; margin: 15px 0; font-size: 16px; color: #38bdf8; }
 
-        /* TELEFONLAR UCHUN MAXSUS SOZLAMALAR (Responsive) */
         @media (max-width: 480px) {
-            .card {
-                padding: 20px;
-                border-radius: 25px;
-            }
             .temp { font-size: 55px; }
             .weather-icon { font-size: 60px; }
             .city-name { font-size: 20px; }
-            input { font-size: 14px; padding: 10px; }
-            button { width: 45px; }
         }
     </style>
 </head>
@@ -175,19 +153,18 @@
             <button onclick="fetchWeather()"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
 
-        <div id="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Kuting...</div>
+        <div id="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Qidirilmoqda...</div>
 
         <div class="weather-info" id="weatherBox">
-            <div id="iconImg" class="weather-icon">
-                <i class="fa-solid fa-sun"></i>
-            </div>
+            <div id="iconImg" class="weather-icon"></div>
             <div class="temp" id="mainTemp">--°C</div>
             <div class="city-name" id="mainCity">Shahar</div>
 
-            <div class="advice-box">
-                <span id="adviceMainIcon" class="advice-icon"></span> <div>
+            <div class="advice-box" id="adviceBorder">
+                <span id="adviceMainIcon" class="advice-icon"></span> 
+                <div>
                     <b>Atmosfera pichirlaydi…</b> <br>
-                    <span id="adviceTxt">Shahar nomini yozing.</span>
+                    <span id="adviceTxt">Kuting...</span>
                 </div>
             </div>
 
@@ -205,7 +182,7 @@
             </div>
         </div>
 
-        <p style="margin-top: 25px; font-size: 9px; opacity: 0.4; letter-spacing: 1px; line-height: 1.2;">
+        <p style="margin-top: 25px; font-size: 9px; opacity: 0.4; letter-spacing: 1px;">
             &copy; 2026 | AQL VA KAYFIYAT BILAN YARATILGAN
         </p>
     </div>
@@ -216,14 +193,13 @@
             45: "fa-smog", 48: "fa-smog", 51: "fa-cloud-rain", 61: "fa-cloud-showers-heavy",
             71: "fa-snowflake", 95: "fa-cloud-bolt"
         };
-        // YANGI: Maslahat uchun maxsus ikonka mapping
+
         const adviceIcons = {
-            "hot": "fa-sun",
+            "hot": "fa-temperature-high",
             "nice": "fa-cloud-sun",
-            "cool": "fa-cloud",
+            "cool": "fa-wind",
             "cold": "fa-snowflake"
         };
-
 
         async function fetchWeather() {
             const cityInput = document.getElementById('cityInp').value.trim();
@@ -231,7 +207,6 @@
             const loader = document.getElementById('loader');
 
             if(!cityInput) return;
-
             loader.style.display = 'block';
             box.style.display = 'none';
 
@@ -249,46 +224,53 @@
 
                 const current = wData.current_weather;
                 const temp = Math.round(current.temperature);
+                const code = current.weathercode;
 
+                // 1. Asosiy ma'lumotlar
                 document.getElementById('mainCity').innerText = `${name}, ${country}`;
                 document.getElementById('mainTemp').innerText = temp + "°C";
                 document.getElementById('windSpd').innerText = current.windspeed + " km/h";
                 document.getElementById('direction').innerText = current.winddirection + "°";
 
-                const code = current.weathercode;
-                const iconClass = weatherIcons[code] || "fa-cloud";
-                document.getElementById('iconImg').innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+                // 2. Asosiy ikonka va uning rangi
+                let mainColor = "#fcd34d"; // Sariq
+                if ([51, 61, 95].includes(code)) mainColor = "#38bdf8"; // Ko'k (Yomg'ir)
+                else if ([71, 45, 48].includes(code)) mainColor = "#ffffff"; // Oq (Qor)
+                else if (code >= 1 && code <= 3) mainColor = "#cbd5e1"; // Kulrang (Bulut)
 
-                let msg = "";
-                let adviceIconKey = ""; // YANGI: maslahat ikonkasini tanlash uchun kalit
+                const iconImgEl = document.getElementById('iconImg');
+                iconImgEl.innerHTML = `<i class="fa-solid ${weatherIcons[code] || "fa-cloud"}"></i>`;
+                iconImgEl.style.color = mainColor;
+
+                // 3. Maslahat, Emoji va Maslahat ikonka rangi
+                let msg = "", emoji = "", advKey = "", advColor = "";
+
                 if(temp > 32) {
-                    msg = "Bugun jazirama. Soyada bo'ling va ko'proq suv iching.";
-                    adviceIconKey = "hot";
+                    msg = "Bugun jazirama. Soyada bo'ling va suv iching.";
+                    emoji = " 🌡️"; advKey = "hot"; advColor = "#ff4500";
+                } else if(temp > 20) {
+                    msg = "Havo ajoyib. Sayr qilish uchun juda qulay vaqt!";
+                    emoji = " 👕"; advKey = "nice"; advColor = "#fcd34d";
+                } else if(temp > 7) {
+                    msg = "Havo biroz salqin. Yengil kurtka kiyib oling.";
+                    emoji = " 🧥"; advKey = "cool"; advColor = "#38bdf8";
+                } else {
+                    msg = "Tashqarida sovuq. Issiq kiyim va choy hamrohingiz bo'lsin.";
+                    emoji = " ☕"; advKey = "cold"; advColor = "#818cf8";
                 }
-                else if(temp > 20) {
-                    msg = "Havo ajoyib. Sayr qilish uchun juda qulay fursat!";
-                    adviceIconKey = "nice";
-                }
-                else if(temp > 7) {
-                    msg = "Havo biroz salqin. Yengil kurtka kiyishni maslahat beramiz.";
-                    adviceIconKey = "cool";
-                }
-                else {
-                    msg = "Tashqarida sovuq. Issiq kiyining va choy ichib isinib oling.";
-                    adviceIconKey = "cold";
-                }
-                
-                document.getElementById('adviceTxt').innerText = msg;
-                // YANGI: Maslahat ikonkasini yangilash
-                document.getElementById('adviceMainIcon').innerHTML = `<i class="fa-solid ${adviceIcons[adviceIconKey]}"></i>`;
 
+                document.getElementById('adviceTxt').innerHTML = msg + `<b>${emoji}</b>`;
+                const advIconEl = document.getElementById('adviceMainIcon');
+                advIconEl.innerHTML = `<i class="fa-solid ${adviceIcons[advKey]}"></i>`;
+                advIconEl.style.color = advColor;
+                document.getElementById('adviceBorder').style.borderLeftColor = advColor;
 
                 loader.style.display = 'none';
                 box.style.display = 'block';
 
             } catch (err) {
                 loader.style.display = 'none';
-                alert("Shahar topilmadi. Iltimos, nomni to'g'ri yozganingizni tekshiring.");
+                alert("Topilmadi. Shahar nomini tekshiring.");
             }
         }
 
